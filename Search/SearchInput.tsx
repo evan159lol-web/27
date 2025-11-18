@@ -1,4 +1,3 @@
-// components/SearchInput.tsx
 'use client';
 
 import React from 'react';
@@ -15,7 +14,6 @@ interface SearchInputProps {
   disabled?: boolean;
   hasError?: boolean;
   isFocused?: boolean;
-  inputRef?: React.RefObject<HTMLInputElement>;
   className?: string;
 }
 
@@ -32,7 +30,6 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
       disabled = false,
       hasError = false,
       isFocused = false,
-      inputRef,
       className = '',
     },
     ref,
@@ -66,7 +63,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
 
         {/* Input */}
         <input
-          ref={inputRef || ref}
+          ref={ref}
           type="text"
           placeholder={placeholder}
           value={value}

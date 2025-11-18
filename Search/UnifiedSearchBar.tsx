@@ -1,10 +1,9 @@
-// components/UnifiedSearchBar.refactored.tsx
 'use client';
 
 import React, { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { useSearchHistory } from '@/Components/Search/useSearchHistory';
-import { useSearchSuggestions } from '@/app/redux/features/searchHistory/useSearchSuggestions';
+import { useSearchSuggestions } from '@/Components/Search/useSearchSuggestions';
 import { useSearchInput } from './useSearchInput';
 import { useSearchDropdown } from './useSearchDropdown';
 import { useSearchKeyboard } from './useSearchKeyboard';
@@ -169,6 +168,7 @@ export function UnifiedSearchBar({
   return (
     <div className={`flex-1 relative ${className}`} ref={containerRef}>
       <SearchInput
+        ref={inputRef} // ✅ Ahora funciona correctamente
         value={displayValue}
         onChange={handleInputChange}
         onKeyDown={handleKeyDown}
@@ -195,7 +195,6 @@ export function UnifiedSearchBar({
         placeholder={placeholder || t('placeholder')}
         disabled={disabled}
         isFocused={isFocused}
-        inputRef={inputRef}
       />
 
       {/* Dropdown */}

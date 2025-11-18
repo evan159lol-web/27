@@ -1,4 +1,3 @@
-// hooks/useSearchInput.ts
 'use client';
 
 import { useState, useCallback, useRef } from 'react';
@@ -17,7 +16,7 @@ export function useSearchInput({
 }: UseSearchInputProps = {}) {
   const [value, setValue] = useState(initialValue);
   const [error, setError] = useState<string | undefined>();
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null); // ✅ Cambio aquí: null en lugar de | null
 
   const handleChange = useCallback((newValue: string) => {
     setValue(newValue);
